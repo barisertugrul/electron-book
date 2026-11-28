@@ -12,7 +12,7 @@ Türkçe baskının kodları `tr/`, İngilizce baskınınki `en/` klasöründedi
 | 10 | [Odak Zamanlayıcı](tr/bolum-10-odak-zamanlayici/) | HTML/CSS |
 | 11 | [Toplu Fotoğraf](tr/bolum-11-toplu-fotograf/) | HTML/CSS |
 | 12 | [Bütçe Takibi](tr/bolum-12-butce-takibi/) | React |
-| 13 | Kırtasiye Stok ve Satış | React |
+| 13 | [Kırtasiye Stok ve Satış](tr/bolum-13-kirtasiye/) | React |
 | 14 | Yayına Hazırlık | React |
 
 Kitapta yer almayan testler de bu depodadır.
@@ -33,7 +33,7 @@ Code for the Turkish edition is in `tr/`, and for the English edition in `en/`. 
 | 10 | [Focus Timer](en/chapter-10-focus-timer/) | HTML/CSS |
 | 11 | [Batch Photos](en/chapter-11-batch-photos/) | HTML/CSS |
 | 12 | [Budget Tracker](en/chapter-12-budget-tracker/) | React |
-| 13 | Stationery Shop Stock and Sales | React |
+| 13 | [Stationery Shop Stock and Sales](en/chapter-13-stationery-shop/) | React |
 | 14 | Getting Ready to Ship | React |
 
 Tests that are not printed in the book are also in this repository.

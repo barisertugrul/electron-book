@@ -1,0 +1,914 @@
+/* styles.css — The look of the Stationery Shop app.
+   The light and dark themes follow the operating system setting (Chapter 7). */
+
+:root {
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --sidebar: #ecebe7;
+  --border: #deddd8;
+  --text: #1f2328;
+  --muted: #6b6f76;
+  --accent: #d9622b;
+  --accent-text: #ffffff;
+  --positive: #1f8a5b;
+  --negative: #c94a44;
+  --warning-bg: #fff3e6;
+  --slot: #efeeea;
+  --radius: 10px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1d21;
+    --surface: #24272c;
+    --sidebar: #1f2125;
+    --border: #363a40;
+    --text: #e7e6e3;
+    --muted: #9a9ea6;
+    --accent: #f08a4b;
+    --accent-text: #1b1d21;
+    --positive: #4cc38a;
+    --negative: #ef6b64;
+    --warning-bg: #3a2c1f;
+    --slot: #2c2f35;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+button.icon {
+  padding: 5px;
+  border-color: transparent;
+  background: transparent;
+}
+
+button.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+input,
+select {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.svg-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+}
+
+.error {
+  color: var(--negative);
+}
+
+.positive {
+  color: var(--positive);
+}
+
+.negative {
+  color: var(--negative);
+}
+
+/* --- Main window layout -------------------------------------------------------------- */
+
+.app {
+  display: flex;
+  height: 100%;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 210px;
+  padding: 16px 12px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 6px 18px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.sidebar ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 10px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.nav.active {
+  background: var(--surface);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.badge {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--negative);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.display-button {
+  margin-top: auto;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 28px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.toolbar input[type='search'] {
+  width: 320px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.field {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.field > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-actions,
+.dialog-actions,
+.button-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.button-row {
+  justify-content: flex-start;
+}
+
+.segmented {
+  display: flex;
+  margin-bottom: 14px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--slot);
+}
+
+.segmented button {
+  flex: 1;
+  border-color: transparent;
+  background: transparent;
+}
+
+.segmented button.active {
+  background: var(--surface);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+/* --- Tables -------------------------------------------------------------------------- */
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table.compact td {
+  padding: 6px 8px;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.number {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.center {
+  text-align: center !important;
+}
+
+.actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.pill {
+  display: inline-block;
+  min-width: 34px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--slot);
+  text-align: center;
+}
+
+.pill.low {
+  background: var(--negative);
+  color: #fff;
+  font-weight: 600;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 60px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.empty .svg-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.empty p:first-of-type {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.empty button {
+  margin-top: 12px;
+}
+
+/* --- Checkout ------------------------------------------------------------------------ */
+
+.pos {
+  display: flex;
+  height: 100%;
+}
+
+.pos-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px 28px;
+  overflow: auto;
+}
+
+.scan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.scan input {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 17px;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  left: 0;
+  z-index: 5;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  list-style: none;
+}
+
+.suggestions button {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 12px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.suggestions button.active {
+  background: var(--slot);
+}
+
+.suggestions button span:first-child {
+  flex: 1;
+  text-align: left;
+}
+
+.cart tr.warning td {
+  background: var(--warning-bg);
+}
+
+.hint {
+  color: var(--negative);
+  font-size: 12px;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stepper span {
+  min-width: 28px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.stepper button {
+  border-color: var(--border);
+}
+
+.pos-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+  padding: 24px 20px;
+  border-left: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.total-box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--slot);
+}
+
+.total-box strong {
+  font-size: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pay-button {
+  padding: 14px;
+  font-size: 17px;
+}
+
+.last-sale {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding: 14px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.last-sale strong {
+  font-size: 20px;
+}
+
+.last-sale button {
+  margin-top: 8px;
+}
+
+/* --- Payment dialog -------------------------------------------------------------------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.45);
+}
+
+.dialog {
+  width: 420px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+}
+
+.payment-total,
+.change {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.payment-total strong {
+  font-size: 30px;
+}
+
+.quick-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.quick-amounts button {
+  padding: 8px 4px;
+}
+
+.change {
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--slot);
+}
+
+.change strong {
+  color: var(--positive);
+  font-size: 24px;
+}
+
+.change.short strong {
+  color: var(--negative);
+}
+
+/* --- Stock and report ------------------------------------------------------------------ */
+
+.stock-layout,
+.report-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.report-layout {
+  grid-template-columns: 1fr 1fr;
+}
+
+.low-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.low-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.low-list li:last-child {
+  border-bottom: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.stat strong {
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat.accent strong {
+  color: var(--positive);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--slot);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.settings .card {
+  max-width: 640px;
+}
+
+.settings form h2:not(:first-child) {
+  margin-top: 10px;
+}
+
+/* --- Notice bar -------------------------------------------------------------------------- */
+
+.notice {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 720px;
+  padding: 10px 10px 10px 16px;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  transform: translateX(-50%);
+}
+
+.notice.error {
+  background: var(--negative);
+  color: #fff;
+}
+
+.notice .link {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* --- Product editor window -------------------------------------------------------------- */
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px;
+}
+
+.editor h1 {
+  margin-bottom: 18px;
+  font-size: 19px;
+}
+
+.editor .form-actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* --- Customer display ------------------------------------------------------------------- */
+
+.customer-display {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-size: clamp(16px, 3vh, 30px);
+}
+
+.customer-display header {
+  padding: 0.8em 1.2em;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.display-items {
+  flex: 1;
+  margin: 0;
+  padding: 0.6em 1.2em;
+  list-style: none;
+}
+
+.display-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.45em 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.customer-display footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.8em 1.2em;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.customer-display footer strong {
+  font-size: 2.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.display-message {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8em;
+  font-weight: 600;
+  text-align: center;
+}
+
+.display-message p {
+  margin: 0.2em;
+}
+
+.display-change {
+  color: var(--muted);
+  font-size: 0.7em;
+}
+
+.display-change strong {
+  color: var(--positive);
+}
+
+/* --- Receipt ------------------------------------------------------------------------------
+   A receipt is printed on paper: always black on white, whatever the theme. */
+
+body.receipt-body {
+  background: #fff;
+  color: #000;
+  color-scheme: light;
+}
+
+.receipt {
+  width: 302px;
+  padding: 10px 12px 14px;
+  font-family: ui-monospace, Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* 57/58 mm roll: narrower paper, slightly smaller text */
+.receipt.paper-58 {
+  width: 219px;
+  padding: 8px 6px 12px;
+  font-size: 10.5px;
+}
+
+.receipt.paper-58 h1 {
+  font-size: 14px;
+}
+
+.receipt.paper-58 .grand td {
+  font-size: 13px;
+}
+
+.receipt h1 {
+  margin-bottom: 4px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.receipt p {
+  margin: 4px 0;
+}
+
+.receipt hr {
+  border: none;
+  border-top: 1px dashed #000;
+}
+
+.receipt table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.receipt td {
+  padding: 2px 0;
+  vertical-align: top;
+}
+
+.receipt .grand td {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.receipt .small {
+  font-size: 0.9em;
+}
