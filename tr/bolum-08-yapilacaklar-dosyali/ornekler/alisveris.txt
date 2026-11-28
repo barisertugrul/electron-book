@@ -1,0 +1,4 @@
+Süt
+Ekmek
+- [x] Yumurta
+- [ ] Peynir

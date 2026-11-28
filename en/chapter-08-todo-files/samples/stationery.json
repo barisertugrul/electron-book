@@ -1,0 +1,11 @@
+{
+  "format": "yapilacaklar",
+  "version": 1,
+  "tasks": [
+    { "title": "Order squared notebooks", "done": true },
+    { "title": "Prepare a price quote for the school list", "done": false },
+    { "title": "Replace the photocopier toner", "done": false },
+    { "title": "Display the new colored pencils in the window", "done": true },
+    { "title": "End-of-month stock count", "done": false }
+  ]
+}

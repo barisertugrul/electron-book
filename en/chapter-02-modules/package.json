@@ -1,0 +1,11 @@
+{
+  "name": "modules",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chapter 2, Cornerstone 2: ES modules and CommonJS side by side.",
+  "type": "module",
+  "scripts": {
+    "esm": "node esm/app.js",
+    "cjs": "node cjs/app.cjs"
+  }
+}

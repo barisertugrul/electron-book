@@ -1,0 +1,11 @@
+{
+  "format": "yapilacaklar",
+  "version": 1,
+  "tasks": [
+    { "title": "Kareli defter siparişi ver", "done": true },
+    { "title": "Okul listesi için fiyat teklifi hazırla", "done": false },
+    { "title": "Fotokopi makinesinin tonerini değiştir", "done": false },
+    { "title": "Vitrine yeni boya kalemlerini diz", "done": true },
+    { "title": "Ay sonu stok sayımı", "done": false }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <title>Süreç Gözlemcisi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Süreç Gözlemcisi</h1>
+      <p id="versions" class="muted">…</p>
+    </header>
+
+    <section class="checks">
+      <div class="check">
+        <span class="label">Bu sayfada Node.js var mı?</span>
+        <strong id="node-check">…</strong>
+      </div>
+      <div class="check">
+        <span class="label">Köprü (window.processInfo) hazır mı?</span>
+        <strong id="bridge-check">…</strong>
+      </div>
+    </section>
+
+    <section>
+      <div class="toolbar">
+        <h2>Bu uygulamanın süreçleri</h2>
+        <button id="btn-refresh" type="button">Yenile</button>
+        <button id="btn-new-window" type="button">Yeni pencere aç</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>PID</th>
+            <th>Tür</th>
+            <th>Ad</th>
+            <th class="num">CPU %</th>
+            <th class="num">Bellek (MB)</th>
+          </tr>
+        </thead>
+        <tbody id="process-rows"></tbody>
+      </table>
+      <p id="summary" class="muted"></p>
+    </section>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

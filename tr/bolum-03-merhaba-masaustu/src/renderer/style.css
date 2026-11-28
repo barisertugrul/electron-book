@@ -1,0 +1,65 @@
+:root {
+  --bg: #1e2a3a;
+  --card: #26364a;
+  --text: #eef2f7;
+  --muted: #a9b6c6;
+  --accent: #6cb6ff;
+  color-scheme: light dark;
+}
+
+/* İşletim sistemi açık temadaysa renkleri değiştir (ayrıntı Bölüm 7'de). */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #e9eef5;
+    --card: #ffffff;
+    --text: #1c2633;
+    --muted: #5b6878;
+    --accent: #1f6feb;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center; /* Kartı pencerenin tam ortasına koyar. */
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+.card {
+  width: min(90%, 520px);
+  padding: 32px 36px;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 4px 0 16px;
+  font-size: 2rem;
+}
+
+.platform strong {
+  color: var(--accent);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}

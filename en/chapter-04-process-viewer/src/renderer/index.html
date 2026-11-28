@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <title>Process Viewer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Process Viewer</h1>
+      <p id="versions" class="muted">…</p>
+    </header>
+
+    <section class="checks">
+      <div class="check">
+        <span class="label">Does this page have Node.js?</span>
+        <strong id="node-check">…</strong>
+      </div>
+      <div class="check">
+        <span class="label">Is the bridge (window.processInfo) ready?</span>
+        <strong id="bridge-check">…</strong>
+      </div>
+    </section>
+
+    <section>
+      <div class="toolbar">
+        <h2>Processes of this app</h2>
+        <button id="btn-refresh" type="button">Refresh</button>
+        <button id="btn-new-window" type="button">Open new window</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>PID</th>
+            <th>Type</th>
+            <th>Name</th>
+            <th class="num">CPU %</th>
+            <th class="num">Memory (MB)</th>
+          </tr>
+        </thead>
+        <tbody id="process-rows"></tbody>
+      </table>
+      <p id="summary" class="muted"></p>
+    </section>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

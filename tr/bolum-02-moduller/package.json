@@ -1,0 +1,11 @@
+{
+  "name": "moduller",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bölüm 2, Köşe Taşı 2: ES modülleri ve CommonJS yan yana.",
+  "type": "module",
+  "scripts": {
+    "esm": "node esm/app.js",
+    "cjs": "node cjs/app.cjs"
+  }
+}

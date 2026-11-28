@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <title>Sistem Bilgisi</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Sistem Bilgisi</h1>
+      <button id="btn-copy" type="button">Panoya kopyala</button>
+    </header>
+
+    <section class="memory">
+      <div class="memory-head">
+        <span>Bellek kullanımı</span>
+        <strong id="memory-text">…</strong>
+      </div>
+      <div class="bar"><div id="memory-bar" class="bar-fill"></div></div>
+    </section>
+
+    <dl id="info-list" class="info"></dl>
+
+    <footer>
+      <button id="btn-clone" type="button">Kopyalama deneyi (Console)</button>
+      <span id="status" class="muted"></span>
+    </footer>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

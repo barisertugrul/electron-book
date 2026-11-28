@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- 6.3: Content Security Policy. Only our own files. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Secure Template</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Secure Template</h1>
+      <p id="app-info" class="muted">…</p>
+    </header>
+
+    <section class="card">
+      <h2>Greeting (Cornerstone 6)</h2>
+      <form id="greet-form">
+        <input id="name-input" type="text" placeholder="Type your name" autocomplete="off" />
+        <button type="submit">Greet</button>
+      </form>
+      <p id="greeting" class="greeting"></p>
+      <p class="muted">
+        Try typing <code>&lt;img src=x onerror=alert(1)&gt;</code>. It will appear
+        as text and will not run.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Links (6.5)</h2>
+      <ul class="links">
+        <li><a href="https://www.electronjs.org/docs/latest/tutorial/security">Electron security guide</a> <span class="muted">on the allowlist</span></li>
+        <li><a href="https://example.com">example.com</a> <span class="muted">not on the allowlist</span></li>
+        <li><a href="file:///etc/passwd">file:///etc/passwd</a> <span class="muted">local file</span></li>
+      </ul>
+      <p id="link-status" class="muted"></p>
+    </section>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

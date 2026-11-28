@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'"
+    />
+    <title>Yapılacaklar</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Kendi başlık çubuğumuz. Boş alanlarından tutup pencere taşınır. -->
+    <header class="titlebar">
+      <button id="btn-menu" class="titlebar-button" type="button" title="Menü">☰</button>
+      <span class="titlebar-title">
+        <span id="dirty-mark" class="dirty-mark" hidden>•</span>
+        <span id="file-name">Adsız liste</span>
+        <span class="muted">— Yapılacaklar</span>
+      </span>
+    </header>
+
+    <main class="content">
+      <form id="new-task-form" class="new-task">
+        <input
+          id="new-task-input"
+          type="text"
+          placeholder="Yeni görev (Ctrl+N)"
+          autocomplete="off"
+          maxlength="200"
+        />
+        <button type="submit" class="primary">Ekle</button>
+      </form>
+
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty-message" class="empty" hidden>Hiç görev yok. Yukarıdan ekleyin.</p>
+    </main>
+
+    <!-- Bir dosya pencerenin üstüne sürüklenince görünür. -->
+    <div id="drop-overlay" class="drop-overlay" hidden>
+      <p>Listeyi açmak için bırakın<br /><small>.json, .txt ya da .md</small></p>
+    </div>
+
+    <footer class="statusbar">
+      <span id="remaining">0 görev kaldı</span>
+      <button id="btn-clear" type="button" class="link">Tamamlananları temizle</button>
+    </footer>
+
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

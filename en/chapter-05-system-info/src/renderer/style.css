@@ -1,0 +1,113 @@
+:root {
+  --bg: #16181d;
+  --surface: #1f2228;
+  --border: #30343c;
+  --text: #e8e9ec;
+  --muted: #9aa0aa;
+  --accent: #5aa2ff;
+  --bar-bg: #2b2f37;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --border: #dde0e5;
+    --text: #1d2026;
+    --muted: #626a75;
+    --accent: #1f6feb;
+    --bar-bg: #e4e7ec;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 20px 24px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+header,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+header h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+footer {
+  margin-top: 16px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+.memory {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.memory-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.bar {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bar-bg);
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 0;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease; /* Let the bar move smoothly. */
+}
+
+.info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.info dt {
+  color: var(--muted);
+}
+
+.info dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
