@@ -78,7 +78,7 @@ export function registerIpcHandlers(app) {
   // Yazıcı listesini Chromium verir; bunun için bir sayfa (webContents) gerekir.
   handle('printers:list', async (event) => {
     const printers = await event.sender.getPrintersAsync();
-    return printers.map((p) => ({ name: p.name, displayName: p.displayName, isDefault: p.isDefault }));
+    return printers.map((p) => ({ name: p.name, displayName: p.displayName }));
   });
 
   // --- Ürünler ---------------------------------------------------------------------

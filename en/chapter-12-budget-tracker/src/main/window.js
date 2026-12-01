@@ -16,7 +16,11 @@ import { APP_NAME } from '../shared/labels.js';
 const DEV_SERVER_URL = MAIN_WINDOW_VITE_DEV_SERVER_URL;
 const PAGE_FILE = path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`);
 const PRELOAD = path.join(__dirname, 'preload.cjs');
-const ICON = path.join(app.getAppPath(), 'assets', 'icon.png');
+// In the packaged app the Vite plugin only packs the .vite folder; the
+// extraResource entry in forge.config.mjs copies the icon into resources.
+const ICON = app.isPackaged
+  ? path.join(process.resourcesPath, 'icon.png')
+  : path.join(app.getAppPath(), 'assets', 'icon.png');
 
 // The address of the UI. Also used in IPC to check "did our own page send
 // this request?"

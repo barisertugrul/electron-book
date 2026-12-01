@@ -11,6 +11,7 @@ export default {
   packagerConfig: {
     asar: true,
     icon: 'assets/icon',
+    extraResource: ['assets/icon.png'],
   },
   makers: [new MakerZIP({})],
   plugins: [

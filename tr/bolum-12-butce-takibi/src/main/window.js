@@ -16,7 +16,11 @@ import { APP_NAME } from '../shared/labels.js';
 const DEV_SERVER_URL = MAIN_WINDOW_VITE_DEV_SERVER_URL;
 const PAGE_FILE = path.join(__dirname, `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`);
 const PRELOAD = path.join(__dirname, 'preload.cjs');
-const ICON = path.join(app.getAppPath(), 'assets', 'icon.png');
+// Paketlenmiş uygulamada Vite eklentisi yalnızca .vite klasörünü pakete
+// koyar; simgeyi forge.config.mjs'teki extraResource, resources klasörüne kopyalar.
+const ICON = app.isPackaged
+  ? path.join(process.resourcesPath, 'icon.png')
+  : path.join(app.getAppPath(), 'assets', 'icon.png');
 
 // Arayüzün adresi. IPC'de "bu isteği bizim sayfamız mı gönderdi?" diye
 // bakarken de kullanılır.
