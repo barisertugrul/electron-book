@@ -36,6 +36,10 @@ Türkçe baskının kodları `tr/`, İngilizce baskınınki `en/` klasöründedi
 
 Kitapta yer almayan testler de bu depodadır.
 
+## Lisans
+
+Kitabın kodları [MIT lisansıyla](LICENSE) yayımlanmıştır: Kendi projelerinizde, ticari olanlar da dahil, telif satırını koruyarak serbestçe kullanabilir, değiştirebilir ve dağıtabilirsiniz.
+
 ---
 
 # Desktop App Development with ElectronJS — Book Code
@@ -75,3 +79,7 @@ Code for the Turkish edition is in `tr/`, and for the English edition in `en/`. 
 | C | [Moving to TypeScript: System Info](en/appendix-c-typescript/) |
 
 Tests that are not printed in the book are also in this repository.
+
+## License
+
+The book's code is released under the [MIT License](LICENSE): you may use, modify and distribute it freely in your own projects, commercial ones included, as long as you keep the copyright notice.
