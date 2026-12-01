@@ -1,0 +1,62 @@
+# release.yml — When a new version tag (like v1.0.1) is pushed, builds the
+# app on Windows, macOS and Linux, tests it and uploads it to a draft
+# release on GitHub (Chapter 14.9).
+#
+# Usage:
+#   npm version patch        # 1.0.0 -> 1.0.1 in package.json, plus a v1.0.1 tag
+#   git push --follow-tags   # send the tag to GitHub; the workflow starts
+
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch: # Can also be started by hand from the Actions tab
+
+permissions:
+  contents: write # To create a release and upload files
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false # If one fails, let the others finish anyway
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Release tests (package, fuses, start-up)
+        if: runner.os != 'Linux'
+        run: npm run test:release
+
+      # Linux has no screen here; we open the app on a virtual one (xvfb).
+      # Ubuntu 24.04 restricts the user namespaces that Chromium's sandbox
+      # uses; on this machine we lift that restriction.
+      - name: Release tests (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          xvfb-run -a npm run test:release
+
+      - name: Make the installers and upload them to GitHub
+        run: npm run publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Signing details come from the repository secrets (Settings > Secrets).
+          # If they are not defined, the app is packaged unsigned (14.6).
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

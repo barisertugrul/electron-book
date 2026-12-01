@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    // Which JavaScript version to compile to: Electron 45's Node.js 24 and Chromium 156 understand it.
+    "target": "es2024",
+    "lib": ["es2024", "dom"],
+    // .ts files compile to ES modules, .cts files to CommonJS (based on the "type" field in package.json).
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    // Source lives in src/, compiled JavaScript is written to dist/.
+    "rootDir": "src",
+    "outDir": "dist",
+    // Strict checking: possibly-null values, implicit any and the like count as errors.
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

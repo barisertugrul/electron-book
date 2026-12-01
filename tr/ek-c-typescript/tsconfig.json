@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    // Hangi JavaScript sürümüne çevrilsin: Electron 45'in Node.js 24'ü ve Chromium 156'sı bunu bilir.
+    "target": "es2024",
+    "lib": ["es2024", "dom"],
+    // .ts dosyaları ES modülü, .cts dosyaları CommonJS olarak çevrilir (package.json'daki "type" alanına göre).
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    // Kaynak src/ içinde, çevrilmiş JavaScript dist/ içine yazılır.
+    "rootDir": "src",
+    "outDir": "dist",
+    // Sıkı denetim: null olabilecek değerler, örtük any ve benzerleri hata sayılır.
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}

@@ -26,7 +26,13 @@ Türkçe baskının kodları `tr/`, İngilizce baskınınki `en/` klasöründedi
 | 11 | [Toplu Fotoğraf](tr/bolum-11-toplu-fotograf/) | HTML/CSS |
 | 12 | [Bütçe Takibi](tr/bolum-12-butce-takibi/) | React |
 | 13 | [Kırtasiye Stok ve Satış](tr/bolum-13-kirtasiye/) | React |
-| 14 | Yayına Hazırlık | React |
+| 14 | [Yayına Hazırlık](tr/bolum-14-yayina-hazirlik/) | React |
+
+## Ekler
+
+| Ek | Örnek |
+| --- | --- |
+| C | [TypeScript'e geçiş: Sistem Bilgisi](tr/ek-c-typescript/) |
 
 Kitapta yer almayan testler de bu depodadır.
 
@@ -60,6 +66,12 @@ Code for the Turkish edition is in `tr/`, and for the English edition in `en/`. 
 | 11 | [Batch Photos](en/chapter-11-batch-photos/) | HTML/CSS |
 | 12 | [Budget Tracker](en/chapter-12-budget-tracker/) | React |
 | 13 | [Stationery Shop Stock and Sales](en/chapter-13-stationery-shop/) | React |
-| 14 | Getting Ready to Ship | React |
+| 14 | [Getting Ready to Ship](en/chapter-14-release-ready/) | React |
+
+## Appendices
+
+| Appendix | Example |
+| --- | --- |
+| C | [Moving to TypeScript: System Info](en/appendix-c-typescript/) |
 
 Tests that are not printed in the book are also in this repository.

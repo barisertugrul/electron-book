@@ -1,0 +1,62 @@
+# release.yml — Yeni sürüm etiketi (v1.0.1 gibi) gönderilince uygulamayı
+# Windows, macOS ve Linux'ta derler, test eder ve GitHub'da taslak bir
+# sürüme yükler (Bölüm 14.9).
+#
+# Kullanım:
+#   npm version patch        # package.json'da 1.0.0 -> 1.0.1 ve v1.0.1 etiketi
+#   git push --follow-tags   # etiketi GitHub'a gönder; iş akışı başlar
+
+name: Yayın
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch: # Actions sekmesinden elle de başlatılabilir
+
+permissions:
+  contents: write # Sürüm oluşturup dosya yükleyebilmek için
+
+jobs:
+  release:
+    strategy:
+      fail-fast: false # Biri hata verirse diğerleri yine de bitsin
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Birim testleri
+        run: npm test
+
+      - name: Yayın testleri (paket, sigortalar, açılış)
+        if: runner.os != 'Linux'
+        run: npm run test:release
+
+      # Linux'ta ekran yok; uygulamayı sanal bir ekranda (xvfb) açıyoruz.
+      # Ubuntu 24.04, Chromium'un korumalı alanının (sandbox) kullandığı
+      # kullanıcı ad alanlarını kısıtlıyor; bu makinede o kısıtı kaldırıyoruz.
+      - name: Yayın testleri (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          xvfb-run -a npm run test:release
+
+      - name: Yükleyicileri yap ve GitHub'a yükle
+        run: npm run publish
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # İmza bilgileri depo sırlarından gelir (Settings > Secrets).
+          # Tanımlı değillerse uygulama imzasız paketlenir (14.6).
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}

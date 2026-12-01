@@ -1,0 +1,37 @@
+{
+  "name": "sistem-bilgisi-ts",
+  "productName": "Sistem Bilgisi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ek C: Bölüm 5'teki Sistem Bilgisi uygulamasının TypeScript sürümü.",
+  "type": "module",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && electron-forge start",
+    "test": "tsc && node --test \"dist/**/*.test.js\"",
+    "package": "tsc && electron-forge package",
+    "make": "tsc && electron-forge make"
+  },
+  "author": "ERT Yazılım",
+  "license": "MIT",
+  "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "@types/node": "^24.19.4",
+    "electron": "45.5.0",
+    "typescript": "^7.0.2"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "asar": true
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-zip"
+        }
+      ]
+    }
+  }
+}
