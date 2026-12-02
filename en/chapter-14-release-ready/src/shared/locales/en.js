@@ -1,5 +1,5 @@
-// en.js — İngilizce metinler. Anahtarlar tr.js ile birebir aynı olmalı
-// (test/i18n.test.js bunu denetler).
+// en.js — English texts. The keys must be exactly the same as in tr.js
+// (test/i18n.test.js checks this).
 
 export default {
   'app.name': 'Stationery Shop',

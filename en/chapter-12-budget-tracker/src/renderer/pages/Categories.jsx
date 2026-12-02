@@ -22,12 +22,12 @@ export default function Categories({ categories, refresh, notify }) {
   return (
     <>
       <header className="page-header">
-        <h1>Kategoriler</h1>
+        <h1>Categories</h1>
       </header>
       <div className="category-columns">
         {['expense', 'income'].map((type) => (
           <section key={type} className="panel">
-            <h2>{TYPE_LABELS[type]} kategorileri</h2>
+            <h2>{TYPE_LABELS[type]} categories</h2>
             <ul className="category-list">
               {categories
                 .filter((category) => category.type === type)

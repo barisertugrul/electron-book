@@ -24,7 +24,7 @@ test('the functions do not change the old array', () => {
   assert.equal(after[0].done, true);
 });
 
-test('removeTask, clearCompleted ve countRemaining', () => {
+test('removeTask, clearCompleted and countRemaining', () => {
   let tasks = ['A', 'B', 'C'].reduce((list, t) => addTask(list, t), []);
   tasks = toggleTask(tasks, tasks[1].id);
   assert.equal(countRemaining(tasks), 2);

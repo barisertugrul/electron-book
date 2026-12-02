@@ -1,5 +1,5 @@
-// tr.js — Türkçe metinler. Anahtarlar en.js ile birebir aynı olmalı
-// (test/i18n.test.js bunu denetler).
+// tr.js — Turkish texts. The keys must be exactly the same as in en.js
+// (test/i18n.test.js checks this).
 
 export default {
   'app.name': 'Kırtasiye',
