@@ -78,11 +78,14 @@ export function parseCsv(text) {
   return rows.filter((cells) => cells.some((value) => value.trim() !== ''));
 }
 
-// "28.11.2026" or "2026-11-28" -> "2026-11-28"
+// "11/28/2026" (month/day/year, as US banks write it), "28.11.2026" or
+// "2026-11-28" -> "2026-11-28"
 function normalizeDate(text) {
   const value = text.trim();
-  const dotted = value.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
-  const date = dotted ? `${dotted[3]}-${dotted[2].padStart(2, '0')}-${dotted[1].padStart(2, '0')}` : value;
+  const slashed = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  const dotted = value.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
+  const [, month, day, year] = slashed ?? (dotted ? [null, dotted[2], dotted[1], dotted[3]] : []);
+  const date = year ? `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}` : value;
   return isValidDate(date) ? date : null;
 }
 

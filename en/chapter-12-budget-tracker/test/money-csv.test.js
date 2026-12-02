@@ -56,6 +56,11 @@ describe('CSV', () => {
     expect(rows[0]).toMatchObject({ date: '2026-11-05', type: 'income', amount: 4_500_000, categoryName: 'Salary' });
   });
 
+  it('reads month/day/year dates the way US banks write them', () => {
+    const { rows } = csvToTransactions('Date,Type,Category,Amount\n11/05/2026,Expense,Groceries,12.50\n');
+    expect(rows[0]).toMatchObject({ date: '2026-11-05', amount: 1250 });
+  });
+
   it('reports invalid rows with their line numbers', () => {
     const { rows, errors } = csvToTransactions('Date,Type,Category,Amount\n2026-11-01,Expense,Groceries,abc\n');
     expect(rows).toEqual([]);
