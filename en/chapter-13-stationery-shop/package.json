@@ -13,7 +13,7 @@
     "package": "electron-forge package",
     "make": "electron-forge make"
   },
-  "author": "ERT Yazılım",
+  "author": "Barış E.",
   "license": "MIT",
   "dependencies": {
     "react": "^19.3.1",

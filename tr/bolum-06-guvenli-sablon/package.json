@@ -12,7 +12,7 @@
     "package": "electron-forge package",
     "make": "electron-forge make"
   },
-  "author": "ERT Yazılım",
+  "author": "Barış E.",
   "license": "MIT",
   "devDependencies": {
     "@electron-forge/cli": "^8.0.1",

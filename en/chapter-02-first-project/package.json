@@ -12,7 +12,7 @@
     "make": "electron-forge make"
   },
   "keywords": [],
-  "author": "ERT Yazılım",
+  "author": "Barış E.",
   "license": "MIT",
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1"

@@ -38,7 +38,7 @@ export default {
     extraResource: ['assets/icon.png'], // Pencere simgesi app.asar'ın yanına, resources/ klasörüne
     executableName: 'kirtasiye', // Türkçe harfsiz dosya adı: kirtasiye.exe
     appBundleId: 'com.ornek.kirtasiye',
-    appCopyright: '© 2026 ERT Yazılım',
+    appCopyright: '© 2026 Barış E.',
     windowsSign,
     ...macSign,
   },

@@ -38,7 +38,7 @@ export default {
     extraResource: ['assets/icon.png'], // Window icon goes next to app.asar, into resources/
     executableName: 'stationery-shop', // A file name without spaces: stationery-shop.exe
     appBundleId: 'com.example.stationeryshop',
-    appCopyright: '© 2026 ERT Yazılım',
+    appCopyright: '© 2026 Barış E.',
     windowsSign,
     ...macSign,
   },

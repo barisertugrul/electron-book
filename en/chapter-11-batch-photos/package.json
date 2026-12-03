@@ -11,7 +11,7 @@
     "package": "electron-forge package",
     "make": "electron-forge make"
   },
-  "author": "ERT Yazılım",
+  "author": "Barış E.",
   "license": "MIT",
   "dependencies": {
     "exifr": "^7.1.3",

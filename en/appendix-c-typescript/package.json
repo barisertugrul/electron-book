@@ -13,7 +13,7 @@
     "package": "tsc && electron-forge package",
     "make": "tsc && electron-forge make"
   },
-  "author": "ERT Yazılım",
+  "author": "Barış E.",
   "license": "MIT",
   "devDependencies": {
     "@electron-forge/cli": "^8.0.1",
